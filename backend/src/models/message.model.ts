@@ -1,0 +1,30 @@
+import { Schema, Types, model } from 'mongoose'
+
+const messageSchema = new Schema(
+  {
+    senderId: {
+      type: Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    receiverId: {
+      type: Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    text: {
+      type: String,
+    },
+    image: {
+      type: String,
+    },
+    video: {
+      type: String,
+    },
+  },
+  { timestamps: true },
+)
+
+const Message = model('Message', messageSchema)
+
+export default Message

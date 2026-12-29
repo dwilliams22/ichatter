@@ -7,10 +7,9 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-frontend/node_modules
-backend/node_modules
-frontend/dist
-frontend/dist-ssr
+node_modules
+dist
+dist-ssr
 *.local
 
 # Editor directories and files
@@ -23,3 +22,6 @@ frontend/dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment Variables
+.env
