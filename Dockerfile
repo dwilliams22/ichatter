@@ -3,6 +3,8 @@
 # --- Stage 1: build the SPA (Vite) ---
 # Produces static HTML/JS/CSS under frontend/dist.
 FROM node:26.15.1 AS frontend-build
+# Enable corepack to make pnpm available
+RUN corepack enable
 WORKDIR /app/frontend
 COPY frontend/package.json frontend/pnpm-lock.yaml ./
 RUN pnpm install
@@ -17,6 +19,8 @@ RUN pnpm build
 # --- Stage 2: build the API bundle ---
 # This backend is ESM TypeScript, so pnpm build copies src/ to dist/.
 FROM node:26.15.1 AS backend-build
+# Enable corepack to make pnpm available
+RUN corepack enable
 WORKDIR /app
 COPY backend/package.json backend/pnpm-lock.yaml ./
 RUN pnpm install
@@ -26,6 +30,8 @@ RUN pnpm build
 # --- Stage 3: runtime image (only prod deps + built assets) ---
 # Express serves API routes and static files from public/.
 FROM node:26.15.1 AS runner
+# Enable corepack to make pnpm available
+RUN corepack enable
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3001
