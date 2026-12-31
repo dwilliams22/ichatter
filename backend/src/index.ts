@@ -1,12 +1,10 @@
-import { loadEnvFile } from 'node:process'
+import 'dotenv/config'
 import cors from 'cors'
 import express from 'express'
 import { connectDB } from './lib/database.ts'
 import { clerkMiddleware } from '@clerk/express'
 import fs from 'node:fs'
 import path from 'node:path'
-
-loadEnvFile()
 
 const app = express()
 
