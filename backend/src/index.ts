@@ -5,6 +5,7 @@ import { connectDB } from './lib/database.ts'
 import { clerkMiddleware } from '@clerk/express'
 import fs from 'node:fs'
 import path from 'node:path'
+import job from './lib/cron.ts'
 
 const app = express()
 
@@ -34,4 +35,6 @@ if (fs.existsSync(publicDir)) {
 app.listen(PORT, async () => {
   await connectDB()
   console.log(`Server is up and running on port ${PORT}`)
+
+  if (process.env.NODE_ENV === 'production') job.start()
 })
